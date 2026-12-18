@@ -1,0 +1,132 @@
+﻿@model TalentCasting.Shared.Models.TrxBudgetTalentModels
+
+@{
+    ViewData["Title"] = "Edit Data Budget Talent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Edit Budget Talent</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.BudgetId)
+
+                        <div class="mb-3">
+                            <label class="form-label">Talent Name</label>
+                            <select asp-for="TalentId" asp-items="ViewBag.Talent" class="form-select bg-dark text-white">
+                                <option value="">Select Talent</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Agency Name</label>
+                            <select asp-for="AgencyId" asp-items="ViewBag.Agency" class="form-select bg-dark text-white">
+                                <option value="">Select Agency</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Program Name</label>
+                            <select asp-for="ProgramId" id="ProgramId"
+                                    asp-items="ViewBag.Event" onchange="loadProgramDesc()" class="form-select bg-dark text-white">
+                                <option value="">Select Program</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProgramDesc" class="form-label"></label>
+                            <textarea asp-for="ProgramDesc" id="ProgramDesc" class="form-control bg-black text-white" rows="3"></textarea>
+                            <span asp-validation-for="ProgramDesc" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BudgetDate" class="form-label"></label>
+                            <input asp-for="BudgetDate" type="date" class="form-control bg-secondary text-white">
+                            <span asp-validation-for="BudgetDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BudgetAmount" class="form-label"></label>
+                            <input asp-for="BudgetAmount"
+                                   type="number"
+                                   min="0"
+                                   onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                                   oninput="if(this.value < 0) this.value = 0;"
+                                   class="form-control bg-black text-white">
+                            <span asp-validation-for="BudgetAmount" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Remarks" class="form-label"></label>
+                            <textarea asp-for="Remarks" id="ProgramDesc" class="form-control bg-black text-white" rows="3"></textarea>
+                            <span asp-validation-for="Remarks" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <input type="button" value="Cancel" onClick='window.history.back()' class="btn btn-danger mt-1" />
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = @Html.Raw(Json.Serialize(TempData["SwalMessage"] ?? ""));
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "success" ? "Success" :
+                        swalType === "error" ? "Error" :
+                            swalType === "warning" ? "Warning" : "Info",
+                    text: swalMessage,
+                    confirmButtonColor: swalType === "success" ? "#198754" :
+                        swalType === "error" ? "#dc3545" :
+                            "#0d6efd"
+                });
+            }
+        });
+
+
+        function loadProgramDesc() {
+            var programId = $("#ProgramId").val();
+
+            if (!programId) {
+                $("#ProgramDesc").val("");
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GetProgramDesc", "TrxBudgetTalent")',
+                type: 'POST',
+                data: { id: programId },
+                headers: {
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+                        $("#ProgramDesc").val(res.data);
+                    } else {
+                        $("#ProgramDesc").val("");
+                    }
+                },
+                error: function () {
+                    $("#ProgramDesc").val("");
+                }
+            });
+        }
+    </script>
+}

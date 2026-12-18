@@ -1,0 +1,78 @@
+﻿@model TalentCasting.Shared.Models.MasterEventProgramModels
+
+@{
+    ViewData["Title"] = "Create Data Event Program";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Add New Programs</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label asp-for="ProgramName" class="form-label"></label>
+                            <input asp-for="ProgramName" class="form-control bg-black text-white" />
+                            <span asp-validation-for="ProgramName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProgramYear" class="form-label"></label>
+                            <input asp-for="ProgramYear" class="form-control bg-black text-white" type="number"
+                                   min="1900"
+                                   max="9999"
+                                   step="1"
+                                   oninput="if(this.value.length > 4) this.value = this.value.slice(0, 4);">
+                            <span asp-validation-for="ProgramYear" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="formFileSm" class="form-label">New Poster</label>
+                            <input class="form-control form-control bg-black text-white" 
+                                id="formFileSm" 
+                                type="file"
+                                name="file"
+                                   accept=".jpg,.jpeg,.png">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProgramDesc" class="form-label"></label>
+                            <textarea asp-for="ProgramDesc" id="ProgramDesc" class="form-control bg-black text-white" rows="3"></textarea>
+                            <span asp-validation-for="ProgramDesc" class="text-danger"></span>
+                        </div>
+                        
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <input type="button" value="Cancel" onClick='window.history.back()' class="btn btn-danger mt-1">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = '@TempData["SwalMessage"]';
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "error" ? "Error" : "Warning",
+                    text: swalMessage,
+                    confirmButtonColor: "#dc3545"
+                });
+            }
+        });
+    </script>
+}

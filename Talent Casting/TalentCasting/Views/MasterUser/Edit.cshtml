@@ -1,0 +1,133 @@
+﻿@model TalentCasting.Shared.ViewModels.EditUserModels
+
+@{
+    ViewData["Title"] = "Edit Data User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Edit Manager Talent</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.UserId)
+
+                        <div class="mb-3">
+                            <div class="mb-3">
+                                <label asp-for="UserName" class="form-label"></label>
+                                <input asp-for="UserName" class="form-control bg-black text-white" />
+                                <span asp-validation-for="UserName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="mb-3">
+                                <label asp-for="UserFullName" class="form-label"></label>
+                                <input asp-for="UserFullName" class="form-control bg-black text-white" />
+                                <span asp-validation-for="UserFullName" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="UserEmail" class="form-label"></label>
+                            <input asp-for="UserEmail" type="email" class="form-control bg-black text-white" />
+                            <span asp-validation-for="UserFullName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="IsLdap" class="form-label"></label>
+                            <div class="form-check form-switch">
+                                <input asp-for="IsLdap" class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                                <label class="form-check-label" for="flexSwitchCheckDefault">switch to right if using LDAP</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="IsActive" class="form-label"></label>
+                            <div class="form-check form-switch">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                                <label class="form-check-label" for="flexSwitchCheckDefault">switch to right if Active User</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="NewPassword" class="form-label">Password</label>
+                            <input asp-for="NewPassword" id="txtPassword" type="password" class="form-control bg-black text-white" />
+                            <span asp-validation-for="NewPassword" class="text-danger"></span>
+                            <small class="text-muted">
+                                For security reasons, the password is not displayed. Please enter a new password only if you wish to change it.
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Agency Name</label>
+                            <select asp-for="GroupId" asp-items="ViewBag.UserGroup" class="form-select bg-dark text-white">
+                                <option value="">Select User Group</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <input type="button" value="Cancel" onClick='window.history.back()' class="btn btn-danger mt-1" />
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = @Html.Raw(Json.Serialize(TempData["SwalMessage"] ?? ""));
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "success" ? "Success" :
+                        swalType === "error" ? "Error" :
+                            swalType === "warning" ? "Warning" : "Info",
+                    text: swalMessage,
+                    confirmButtonColor: swalType === "success" ? "#198754" :
+                        swalType === "error" ? "#dc3545" :
+                            "#0d6efd"
+                });
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const ldapSwitch = document.getElementById("flexSwitchCheckDefault");
+            const passwordInput = document.getElementById("txtPassword");
+
+            function updatePasswordState() {
+                if (ldapSwitch.checked) {
+                    passwordInput.disabled = true;
+                    passwordInput.value = "";   // optional, hapus isi password
+                } else {
+                    passwordInput.disabled = false;
+                }
+            }
+
+            // initial load
+            updatePasswordState();
+
+            // when switching
+            ldapSwitch.addEventListener("change", updatePasswordState);
+
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = '@TempData["SwalMessage"]';
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "error" ? "Error" : "Warning",
+                    text: swalMessage,
+                    confirmButtonColor: "#dc3545"
+                });
+            }
+        });
+    </script>
+}

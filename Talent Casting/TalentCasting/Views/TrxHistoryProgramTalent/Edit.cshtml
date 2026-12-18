@@ -1,0 +1,118 @@
+﻿@model TalentCasting.Shared.Models.TrxHistoryProgramTalentModels
+
+@{
+    ViewData["Title"] = "Edit Data History Program Talent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Edit History Program Talent</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.Id)
+
+                        <div class="mb-3">
+                            <label class="form-label">Talent Name</label>
+                            <select asp-for="TalentId" asp-items="ViewBag.Talent" class="form-select bg-dark text-white">
+                                <option value="">Select Talent</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Program Name</label>
+                            <select asp-for="ProgramId" id="ProgramId"
+                                    asp-items="ViewBag.Event" onchange="loadProgramDesc()" class="form-select bg-dark text-white">
+                                <option value="">Select Program</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProgramYear" class="form-label"></label>
+                            <input asp-for="ProgramYear" type="number" id="ProgramYear" class="form-control bg-secondary text-white" readonly>
+                            <span asp-validation-for="ProgramYear" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProgramDesc" class="form-label"></label>
+                            <textarea asp-for="ProgramDesc" id="ProgramDesc" class="form-control bg-black text-white" rows="3" readonly></textarea>
+                            <span asp-validation-for="ProgramDesc" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="RoleName" class="form-label"></label>
+                            <input asp-for="RoleName" class="form-control form-control bg-black text-white">
+                            <span asp-validation-for="RoleName" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <input type="button" value="Cancel" onClick='window.history.back()' class="btn btn-danger mt-1" />
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = @Html.Raw(Json.Serialize(TempData["SwalMessage"] ?? ""));
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "success" ? "Success" :
+                        swalType === "error" ? "Error" :
+                            swalType === "warning" ? "Warning" : "Info",
+                    text: swalMessage,
+                    confirmButtonColor: swalType === "success" ? "#198754" :
+                        swalType === "error" ? "#dc3545" :
+                            "#0d6efd"
+                });
+            }
+        });
+
+
+        function loadProgramDesc() {
+            var programId = $("#ProgramId").val();
+
+            if (!programId) {
+                $("#ProgramDesc").val("");
+                $("#ProgramYear").val("");
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GetProgramDesc", "TrxHistoryProgramTalent")',
+                type: 'POST',
+                data: { id: programId },
+                headers: {
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+                        $("#ProgramDesc").val(res.data.desc);
+                        $("#ProgramYear").val(res.data.year);
+                    } else {
+                        $("#ProgramDesc").val("");
+                        $("#ProgramYear").val("");
+                    }
+                },
+                error: function () {
+                    $("#ProgramDesc").val("");
+                    $("#ProgramYear").val("");
+                }
+            });
+        }
+    </script>
+}

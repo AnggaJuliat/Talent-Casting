@@ -1,0 +1,72 @@
+﻿@model TalentCasting.Shared.Models.MasterAgencyModels
+
+@{
+    ViewData["Title"] = "Create Data Agency";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Add New Agency</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label asp-for="AgencyName" class="form-label"></label>
+                            <input asp-for="AgencyName" class="form-control bg-black text-white" />
+                            <span asp-validation-for="AgencyName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AgencyAddress" class="form-label"></label>
+                            <textarea asp-for="AgencyAddress" class="form-control bg-black text-white" rows="3"></textarea>
+                            <span asp-validation-for="AgencyAddress" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="mb-3">
+                                <label asp-for="AgencyTelp" class="form-label"></label>
+                                <input asp-for="AgencyTelp"
+                                       type="text"
+                                       maxlength="20"
+                                       class="form-control bg-black text-white"
+                                       inputmode="numeric"
+                                       oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                                <span asp-validation-for="AgencyTelp" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <input type="button" value="Cancel" onClick='window.history.back()' class="btn btn-danger mt-1">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = '@TempData["SwalMessage"]';
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "error" ? "Error" : "Warning",
+                    text: swalMessage,
+                    confirmButtonColor: "#dc3545"
+                });
+            }
+        });
+    </script>
+}
+

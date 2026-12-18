@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twinscorp Talent Casting Application</title>
+
+    <meta name="description" content="Twinscorp Talent Casting holds the largest private library in Southeast Asia with a collection of over 300,000 hours and growing by over 23,000 per year. Twinscorp Talent Casting has distributed content to many countries in all kinds of forms such as Drama, Non Drama, Movies, etc. to all kinds of platforms such as Free to Air, Pay TV, VOD, and OTT. The content consist of catalogued and new programs of various genres for all types of audience and holds worldwide rights to all kinds of media platform available.">
+    <meta name="keywords" content="Twinscorp Talent Casting Application">
+
+    <meta property="og:title" content="Twinscorp Talent Casting Application" />
+    <meta property="og:description" content="Twinscorp Talent Casting holds the largest private library in Southeast Asia with a collection of over 300,000 hours and growing by over 23,000 per year. Twinscorp Talent Casting has distributed content to many countries in all kinds of forms such as Drama, Non Drama, Movies, etc. to all kinds of platforms such as Free to Air, Pay TV, VOD, and OTT. The content consist of catalogued and new programs of various genres for all types of audience and holds worldwide rights to all kinds of media platform available." />
+    <meta property="og:url" content="https://talentcasting.twinscorp.com/" />
+    <meta property="og:image" content="/assets/img/twinscorp-logo.svg" />
+
+    <link rel="Shortcut icon" href="/assets/images/twinscorp-favicon.svg">
+
+    <link rel="stylesheet" href="~/assets/css/main.css" />
+    <link rel="stylesheet" href="~/assets/css/bootstrap.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+
+</head>
+
+<body>
+    <div class="error-container">
+        <div class="error-card">
+            <div class="error-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield-off">
+                    <path d="M19.69 14a6.9 6.9 0 0 0 .31-2V5l-8-3-3.16 1.18"></path>
+                    <path d="M4.73 4.73L4 5v7c0 6 8 10 8 10a20.29 20.29 0 0 0 5.62-4.38"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+            </div>
+            <h1>Access Denied !</h1>
+            <p> @(TempData["WarningMessage"] ?? "Sistem mendeteksi bahwa akun Anda tidak memiliki izin untuk mengakses area ini.")</p>
+
+            <div class="d-flex flex-column gap-2">
+               
+                <button onclick="history.back()" class="btn text-white btn-custom">Back to previuos page </button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer mt-auto py-2 text-center fixed-bottom">
+        <div class="container">
+            <span class="text-uppercase text-white">security audit system - talent casting</span>
+        </div>
+    </footer>
+
+    <style>
+        .error-container {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .error-card {
+            text-align: center;
+            color: #fff;
+        }
+
+        .error-icon {
+            color: #ff4d4d;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 77, 0.4));
+            animation: pulse 2s infinite;
+        }
+
+        @@keyframes pulse {
+            0%
+
+        {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        }
+
+        .btn-custom {
+            font-size: 16px;
+        }
+
+        .user-status {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+        }
+
+            .user-status strong {
+                color: #fff;
+            }
+
+    </style>
+</body>
+
+<script src="assets/js/bootstrap.js"></script>
+<script src="assets/js/datetime.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>

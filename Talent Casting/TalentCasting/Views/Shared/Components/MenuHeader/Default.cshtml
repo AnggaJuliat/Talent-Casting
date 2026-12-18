@@ -1,0 +1,45 @@
+﻿@using TalentCasting.Shared.Models
+@{
+    var menuList = ViewBag.MenuList as List<MenuModel> ?? new List<MenuModel>();
+    var parents = ViewBag.ParentMenus as List<MenuModel> ?? new List<MenuModel>();
+}
+
+<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+    @foreach (var parent in parents)
+    {
+        var childMenus = menuList
+        .Where(x => x.ParentId == parent.MenuCode)
+        .OrderBy(x => x.MenuOrder)
+        .ToList();
+
+        if (childMenus.Any())
+        {
+            <li class="nav-item has-treeview">
+                <a href="#" class="nav-link">
+                    <p>
+                        @parent.MenuName
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    @foreach (var child in childMenus)
+                    {
+                        <li class="nav-item">
+                            <a href="@Url.Action(child.LinkAction, child.Controller)" class="nav-link">
+                                <p>@child.MenuName</p>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </li>
+        }
+        else
+        {
+            <li class="nav-item">
+                <a href="@Url.Action(parent.LinkAction, parent.Controller)" class="nav-link">
+                    <p>@parent.MenuName</p>
+                </a>
+            </li>
+        }
+    }
+</ul>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twinscorp Talent Casting Application</title>
+
+    <meta name="description" content="Twinscorp Talent Casting holds the largest private library in Southeast Asia with a collection of over 300,000 hours and growing by over 23,000 per year. Twinscorp Talent Casting has distributed content to many countries in all kinds of forms such as Drama, Non Drama, Movies, etc. to all kinds of platforms such as Free to Air, Pay TV, VOD, and OTT. The content consist of catalogued and new programs of various genres for all types of audience and holds worldwide rights to all kinds of media platform available.">
+    <meta name="keywords" content="Twinscorp Talent Casting Application">
+
+    <meta property="og:title" content="Twinscorp Talent Casting Application" />
+    <meta property="og:description" content="Twinscorp Talent Casting holds the largest private library in Southeast Asia with a collection of over 300,000 hours and growing by over 23,000 per year. Twinscorp Talent Casting has distributed content to many countries in all kinds of forms such as Drama, Non Drama, Movies, etc. to all kinds of platforms such as Free to Air, Pay TV, VOD, and OTT. The content consist of catalogued and new programs of various genres for all types of audience and holds worldwide rights to all kinds of media platform available." />
+    <meta property="og:url" content="https://talentcasting.twinscorp.com/" />
+    <meta property="og:image" content="/assets/img/twinscorp-logo.svg" />
+
+    <link rel="Shortcut icon" href="~/assets/images/twinscorp-favicon.svg">
+
+    <link rel="stylesheet" href="~/assets/css/main-v1.css" />
+    <link rel="stylesheet" href="~/assets/css/bootstrap.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+
+</head>
+
+<body>
+
+    <div class="d-flex align-items-center min-vh-100">
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card bg-dark text-white py-5 px-3 rounded-5" style="filter: drop-shadow(0 0 0.75rem #003693);">
+                        <h5 class="mb-4 text-white text-center">Login <img src="~/assets/img/twinscorp-logo.svg" alt="img" width="100" height="auto" class="logo"> Talent Casting</h5>
+
+                        <div class="row align-items-center justify-content-center">
+                            <div class="col-lg-6">
+
+
+                                <form method="post" asp-controller="Account" asp-action="Login" id="loginForm">
+                                    @Html.AntiForgeryToken()
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" name="email" required />
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" name="password" id="passwordUser" required />
+                                            <button class="btn btn-light btn-show-password" type="button" id="togglePassword">
+                                                <img src="/assets/img/icon/eye-fill.svg" width="20" height="20">
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox"
+                                               class="form-check-input"
+                                               id="exampleCheck1"
+                                               name="rememberMe" />
+                                        <label class="form-check-label" for="exampleCheck1">Remember me</label>
+                                    </div>
+
+                                    @if (ViewBag.Error != null)
+                                    {
+                                        <div class="text-danger text-left mb-3" style="font-weight:500;">
+                                            @ViewBag.Error
+                                        </div>
+                                    }
+                                    <div class="d-grid gap-2 mt-4">
+                                        <button type="submit" class="btn btn-primary" id="btnLogin">
+                                            <span id="btnLoginText">Login</span>
+                                            <span id="btnLoginSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-white py-2 mt-5">
+        <div class="container">
+            <span>SOUTHEAST ASIA'S LARGEST AND MOST INTEGRATED MEDIA GROUP</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
+<script src="~/assets/js/bootstrap.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function () {
+
+        var btn = document.getElementById("btnLogin");
+        var text = document.getElementById("btnLoginText");
+        var spinner = document.getElementById("btnLoginSpinner");
+
+        // Disable button
+        btn.disabled = true;
+        btn.classList.add("disabled");
+
+        // Show spinner, hide text
+        text.classList.add("d-none");
+        spinner.classList.remove("d-none");
+    });
+
+    (function () {
+        const passwordInput = document.getElementById('passwordUser');
+        const toggleBtn = document.getElementById('togglePassword');
+
+        toggleBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+
+            toggleBtn.innerHTML =
+                type === 'password'
+                    ? '<img src="/assets/img/icon/eye-fill.svg" width="20" height="20">'
+                    : '<img src="/assets/img/icon/eye-splash.svg" width="20" height="20">';
+        });
+    })();
+</script>

@@ -1,0 +1,101 @@
+@inject TalentCasting.Services.MenuService MenuService
+
+@{
+    var username = User.Identity?.Name;
+    var groupId = User.FindFirst("GroupId")?.Value;
+
+    List<MenuModel> menuList = new();
+    List<MenuModel> parents = new();
+
+    // 🔥 FIX PENTING — jangan load DB kalau user BELUM login!
+    if (User.Identity.IsAuthenticated && !string.IsNullOrEmpty(groupId))
+    {
+        menuList = MenuService.GetAllowedMenuByGroup(Guid.Parse(groupId));
+
+        parents = menuList
+            .Where(x => string.IsNullOrEmpty(x.ParentId))
+            .OrderBy(x => x.MenuOrder)
+            .ToList();
+    }
+}
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Fifth navbar example">
+    <div class="container">
+        <a class="navbar-brand logo" asp-controller="Home" asp-action="Home">
+            <img src="~/assets/img/twinscorp-logo.svg" alt="img" width="100" height="auto" class="logo"> Talent Casting
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample05" aria-controls="navbarsExample05" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+        <div class="collapse navbar-collapse" id="navbarsExample05">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                @foreach (var parent in parents)
+                {
+                    var children = menuList
+                    .Where(x => x.ParentId == parent.MenuCode)
+                    .OrderBy(x => x.MenuOrder)
+                    .ToList();
+
+                    if (children.Any())
+                    {
+                        <!-- PARENT DROPDOWN -->
+                        <li class="nav-item me-3 dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                @parent.MenuName
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                @foreach (var child in children)
+                                {
+                                    <li>
+                                        <a class="dropdown-item" href="/@child.Controller/@child.LinkAction">
+                                            @child.MenuName
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <!-- SINGLE MENU -->
+                        <li class="nav-item me-3">
+                            <a class="nav-link" href="/@parent.Controller/@parent.LinkAction">
+                                @parent.MenuName
+                            </a>
+                        </li>
+                    }
+                }
+
+            </ul>
+            <div class="small text-white text-center py-2">
+                <p id="waktu" class="m-0 px-2">Memuat...</p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-1">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false"><img src="~/assets/img/icon/icon-user.svg" alt="img" width="20" height="20"></a>
+                        <ul class="dropdown-menu p-1" style="left: -50px;">
+                            <li>
+                                <div class="p-1 small">@username</div>
+                            </li>
+                            <li>
+                                <a asp-controller="Account" asp-action="Profile"asp-controller="Account" asp-action="Profile" class="text-decoration-none text-dark small">
+                                    <div class="p-1"><img src="~/assets/img/icon/icon-user.svg" alt="img" width="20" height="20" style="filter: invert(1);"> My Profile</div>
+                                </a>
+                            </li>
+                            <hr class="my-2">
+                            <li>
+                                <a asp-controller="Account" asp-action="Logout" class="text-decoration-none text-danger small">
+                                    <div class="p-1"><img src="~/assets/img/icon/icon-logout.svg" alt="img" width="20" height="20"> Log Out</div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <!-- <div class="text-white small">
+                    <p id="waktu" class="m-0 px-2">Memuat...</p>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</nav>

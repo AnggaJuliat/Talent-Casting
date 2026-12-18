@@ -1,0 +1,199 @@
+﻿@model IEnumerable<TalentCasting.Shared.DTOs.ManagerTalentListDTO>
+@using System.Security.Claims
+@using TalentCasting.Helpers
+
+@{
+    ViewData["Title"] = "List of Data Manager Talent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    //Layout = null;
+    var user = User as ClaimsPrincipal;
+}
+
+<section class="detail-program">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center my-4">
+            <h4 class="text-white">Manager Talent</h4>
+            @if (ActionPermissionHelper.CanAdd(user, MenuCode.MASTER_MANAGER_TALENT))
+            {
+                <a href="@Url.Action("Create", "MasterManagerTalent")" class="btn btn-sm btn-primary">
+                <img src="~/assets/img/icon/icon-add.svg" alt="img" width="20" height="20"> Add Manager Talent
+            </a>                
+            }
+            
+        </div>
+    </div>
+</section>
+
+<section class="search">
+    <div class="container my-1">
+        <form class="row align-items-center justify-content-end" method="get">
+            <div class="col-lg-3 me-auto">
+                <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+                    <div>
+                        <div class="text-white">Sort By</div>
+                    </div>
+                    <div>
+                        @{
+                            var sort = (ViewBag.Sort as string ?? "latest").ToLower();
+                        }
+
+                        <select name="sort" class="form-select" onchange="this.form.submit()">
+                            @if (sort == "latest")
+                            {
+                                <option value="latest" selected>Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else if (sort == "oldest")
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest" selected>Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else if (sort == "az")
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az" selected>A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za" selected>Z - A</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-2">
+                @if (ActionPermissionHelper.CanExport(user, MenuCode.MASTER_MANAGER_TALENT))
+                {
+                    <a href="@Url.Action("ExportToExcel", "MasterManagerTalent")" class="btn btn-success btn-sm my-3 my-lg-0">
+                        <img src="~/assets/img/icon/icon-download.svg" alt="img" width="20" height="20"> Export to Excel
+                    </a>
+                }
+                
+            </div>
+
+            <div class="col-lg-4">
+                <div class="d-flex">
+                    <input class="form-control me-2" type="search" name="search" value="@ViewBag.Search" placeholder="Search" />
+                    <input type="hidden" name="sort" value="@ViewBag.Sort" />
+                    <button class="btn btn-sm btn-primary" type="submit">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-dark mx-auto mb-5">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Manager Name</th>
+                    <th>Manager Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var pg = (PaginationModels)ViewBag.Pagination;
+                    int no = (pg.CurrentPage - 1) * pg.PageSize + 1;
+                }
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@no</td>
+                            <td>@item.ManagerName</td>
+                            <td>@item.ManagerTelp</td>
+                            <td>
+                                @if (ActionPermissionHelper.CanEdit(user, MenuCode.MASTER_MANAGER_TALENT))
+                                {
+                                    <form asp-action="Edit" asp-route-id="@item.ManagerId" method="get" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-secondary btn-sm my-1">Edit</button>
+                                    </form>                                    
+                                }
+
+                                @if (ActionPermissionHelper.CanDelete(user, MenuCode.MASTER_MANAGER_TALENT))
+                                {
+                                    <form asp-action="Delete" asp-route-id="@item.ManagerId" method="post" class="d-inline delete-form">
+                                        @Html.AntiForgeryToken()
+                                        <button type="button" class="btn btn-danger btn-sm my-1 delete-btn">Delete</button>
+                                    </form>
+                                }
+                                
+                            </td>
+                        </tr>
+                        no++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No data found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @await Html.PartialAsync("_Pagination", (PaginationModels)ViewBag.Pagination)
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = @Html.Raw(Json.Serialize(TempData["SwalMessage"] ?? ""));
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "success" ? "Success" :
+                        swalType === "error" ? "Error" :
+                            swalType === "warning" ? "Warning" : "Info",
+                    text: swalMessage,
+                    confirmButtonColor: swalType === "success" ? "#198754" :
+                        swalType === "error" ? "#dc3545" :
+                            "#0d6efd"
+                });
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            document.querySelectorAll(".delete-btn").forEach(button => {
+                button.addEventListener("click", function (e) {
+                    const form = this.closest("form");
+
+                    Swal.fire({
+                        title: "Are you sure?",
+                        text: "Once deleted, this data cannot be restored.",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes, delete it",
+                        cancelButtonText: "Cancel",
+                        confirmButtonColor: "#dc3545"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            form.submit();
+                        }
+                    });
+                });
+            });
+
+        });
+    </script>
+}

@@ -1,0 +1,84 @@
+﻿@model TalentCasting.Shared.ViewModels.HistoryProgramModalVM
+
+<div class="modal-header">
+    <h5 class="modal-title">@Model.FullName – Program List</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+    <input type="hidden" id="TalentId" value="@Model.TalentId" />
+
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Program</th>
+                <th>Role</th>
+                <th>Production</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+               var pg = (PaginationModels)ViewBag.Pagination;
+                int no = (pg.CurrentPage - 1) * pg.PageSize + 1;
+            }
+
+            @foreach (var p in Model.Programs)
+            {
+                <tr>
+                    <td>@no</td>
+                    <td>@p.ProgramName</td>
+                    <td>@p.RoleName</td>
+                    <td>@p.ProgramYear</td>
+                    <td>
+                        <form asp-action="Edit" asp-route-id="@p.Id" method="get" class="d-inline">
+                                @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-secondary btn-sm my-1">Edit</button>
+                        </form>
+                        <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline delete-form">
+                                @Html.AntiForgeryToken()
+                            <button type="button" class="btn btn-danger btn-sm my-1 delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                no++;
+            }
+        </tbody>
+    </table>
+
+    <div class="pagination-modal">
+        @await Html.PartialAsync("_Pagination", (PaginationModels)ViewBag.Pagination)
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // Event delegation: bekerja meski element muncul belakangan (AJAX)
+    document.addEventListener("click", function (e) {
+
+        if (e.target.classList.contains("delete-btn")) {
+
+            const form = e.target.closest("form");
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: "Once deleted, this data cannot be restored.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes, delete it",
+                cancelButtonText: "Cancel",
+                confirmButtonColor: "#dc3545"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        }
+    });
+</script>
+
+

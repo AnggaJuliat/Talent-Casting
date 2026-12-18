@@ -1,0 +1,197 @@
+@model IEnumerable<TalentCasting.Shared.Models.MasterEventProgramModels>
+@using TalentCasting.Helpers
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "List of Archive Poster Event";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var user = User as ClaimsPrincipal;
+}
+
+<section class="detail-program">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center my-4">
+            <h4 class="text-white">Archive Poster Event</h4>
+        </div>
+    </div>
+</section>
+
+<section class="search">
+    <div class="container my-1">
+        <form class="row align-items-center justify-content-end" method="get">
+            <div class="col-lg-3 me-auto">
+                <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+                    <div>
+                        <div class="text-white">Sort By</div>
+                    </div>
+                    <div>
+                        @{
+                            var sort = (ViewBag.Sort as string ?? "latest").ToLower();
+                        }
+
+                        <select name="sort" class="form-select" onchange="this.form.submit()">
+                            @if (sort == "latest")
+                            {
+                                <option value="latest" selected>Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else if (sort == "oldest")
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest" selected>Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else if (sort == "az")
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az" selected>A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za" selected>Z - A</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-auto col-6">
+                @if (ActionPermissionHelper.CanExport(user, MenuCode.POSTER_ARCHIVE))
+                {
+                    <a href="javascript:void(0);"
+                       onclick="document.getElementById('downloadPosterForm').submit();"
+                       class="btn btn-outline-info btn-sm mb-3 my-lg-0">
+                        <img src="~/assets/img/icon/icon-download.svg" alt="img" width="20" height="20"> Download
+                    </a>
+                }
+            </div>
+
+            <div class="col-lg-4">
+                <div class="d-flex">
+                    <input class="form-control me-2" type="search" name="search" value="@ViewBag.Search" placeholder="Search by File Name" />
+                    <input type="hidden" name="sort" value="@ViewBag.Sort" />
+                    <button class="btn btn-sm btn-primary" type="submit">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<form id="downloadPosterForm" method="get" action="@Url.Action("DownloadPoster", "TrxArchive")">
+</form>
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-dark mx-auto mb-5">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Poster Name</th>
+                    <th>Modified Date</th>
+                    <th>File Size</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var pg = (PaginationModels)ViewBag.Pagination;
+                    int no = (pg.CurrentPage - 1) * pg.PageSize + 1;
+                }
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@no</td>
+                            <td>
+                                <a href="#" class="text-white thumb" data-img="@item.ImageFilePath"
+                                   data-label="@item.ProgramName" data-bs-toggle="modal" data-bs-target="#modalPoster">
+                                   @item.ImageFileName
+                                </a>
+                            </td>
+                            <td>@(item.CreatedDate?.ToString("dd/MM/yyyy HH:mm"))</td>
+                            <td>@item.ImageFileSizeKb</td>
+                            <td>
+                                <input type="checkbox"
+                                       name="ids"
+                                       value="@item.ProgramId"
+                                       form="downloadPosterForm"
+                                       class="form-check-input" />
+                            </td>
+                        </tr>
+                        no++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No data found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @await Html.PartialAsync("_Pagination", (PaginationModels)ViewBag.Pagination)
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="modalPoster" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5 text-white" id="labelProgramName"></h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="" id="modalImage" class="d-block h-auto w-100 mx-auto" alt="img" style="max-width: 150px;">
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = @Html.Raw(Json.Serialize(TempData["SwalMessage"] ?? ""));
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "success" ? "Success" :
+                        swalType === "error" ? "Error" :
+                            swalType === "warning" ? "Warning" : "Info",
+                    text: swalMessage,
+                    confirmButtonColor: swalType === "success" ? "#198754" :
+                        swalType === "error" ? "#dc3545" :
+                            "#0d6efd"
+                });
+            }
+        });
+
+        document.querySelectorAll('.thumb').forEach(img => {
+            img.addEventListener('click', function () {
+
+                // Set gambar
+                document.getElementById('modalImage').src = this.getAttribute('data-img');
+
+                // Set label
+                document.getElementById('labelProgramName').textContent = this.getAttribute('data-label');
+            });
+        });
+    </script>
+}

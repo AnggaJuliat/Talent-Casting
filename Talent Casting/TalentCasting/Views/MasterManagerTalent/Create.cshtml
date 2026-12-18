@@ -1,0 +1,66 @@
+﻿@model TalentCasting.Shared.Models.MasterManagerTalentModels
+
+@{
+    ViewData["Title"] = "Create Data Manager Talent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Add New Manager Talent</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label">Agency Name</label>
+                            <select asp-for="AgencyId" asp-items="ViewBag.Agency" class="form-select bg-dark text-white">
+                                <option value="">Select Agency</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ManagerName" class="form-label"></label>
+                            <input asp-for="ManagerName" class="form-control bg-black text-white" />
+                            <span asp-validation-for="ManagerName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ManagerTelp" class="form-label"></label>
+                            <input asp-for="ManagerTelp" class="form-control bg-black text-white" />
+                            <span asp-validation-for="ManagerTelp" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <input type="button" value="Cancel" onClick='window.history.back()' class="btn btn-danger mt-1" />
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = '@TempData["SwalMessage"]';
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "error" ? "Error" : "Warning",
+                    text: swalMessage,
+                    confirmButtonColor: "#dc3545"
+                });
+            }
+        });
+    </script>
+}

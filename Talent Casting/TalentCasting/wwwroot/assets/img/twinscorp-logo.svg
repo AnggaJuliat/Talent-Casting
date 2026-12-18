@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 38" width="180" height="38">
+  <rect x="2" y="4" width="30" height="30" rx="7" fill="#1d4ed8"/>
+  <path d="M9 12h16v4h-5.5v11h-5V16H9v-4z" fill="#ffffff"/>
+  <circle cx="26" cy="26" r="2.5" fill="#facc15"/>
+  <text x="40" y="25" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="16" fill="#ffffff" letter-spacing="0.6">TWINSCORP</text>
+</svg>

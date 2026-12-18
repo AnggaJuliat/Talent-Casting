@@ -1,0 +1,87 @@
+@model TalentCasting.Shared.Models.PaginationModels
+
+@{
+    var queryDict = new Microsoft.AspNetCore.Routing.RouteValueDictionary();
+    foreach (var key in Context.Request.Query.Keys)
+    {
+        if (!string.Equals(key, "page", StringComparison.OrdinalIgnoreCase))
+        {
+            queryDict[key] = Context.Request.Query[key].ToString();
+        }
+    }
+
+    string GetPageUrl(int targetPage)
+    {
+        var routeValues = new Microsoft.AspNetCore.Routing.RouteValueDictionary(queryDict);
+        routeValues["page"] = targetPage;
+        return Url.Action("Index", routeValues);
+    }
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="pagination">
+        <ul class="pagination bg-dark navbar-dark justify-content-center">
+
+            <!-- Previous -->
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link bg-dark text-white"
+                   href="@(Model.CurrentPage == 1 ? "#" : GetPageUrl(Model.CurrentPage - 1))">
+                    Previous
+                </a>
+            </li>
+
+            <!-- FIRST PAGE + ... -->
+            @if (Model.StartPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link bg-dark text-white"
+                       href="@GetPageUrl(1)">
+                        1
+                    </a>
+                </li>
+
+                <li class="page-item disabled">
+                    <span class="page-link bg-dark text-secondary">...</span>
+                </li>
+            }
+
+            <!-- PAGE NUMBERS (sliding window) -->
+            @for (int i = Model.StartPage; i <= Model.EndPage; i++)
+            {
+                bool isActive = i == Model.CurrentPage;
+
+                <li class="page-item @(isActive ? "active" : "")">
+                    <a class="page-link bg-dark text-white @(isActive ? "fw-bold" : "")"
+                       href="@GetPageUrl(i)">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <!-- ... + LAST PAGE -->
+            @if (Model.EndPage < Model.TotalPages)
+            {
+                <li class="page-item disabled">
+                    <span class="page-link bg-dark text-secondary">...</span>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link bg-dark text-white"
+                       href="@GetPageUrl(Model.TotalPages)">
+                        @Model.TotalPages
+                    </a>
+                </li>
+            }
+
+            <!-- Next -->
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link bg-dark text-white"
+                   href="@(Model.CurrentPage == Model.TotalPages ? "#" : GetPageUrl(Model.CurrentPage + 1))">
+                    Next
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}

@@ -1,0 +1,546 @@
+@model TalentCasting.Shared.Models.TrxDataTalentModels
+
+@{
+    ViewData["Title"] = "Edit Data Talent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Edit Talent</h4>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.TalentId)
+
+                        <!-- ========================================================
+                            PROFILE PHOTO
+                        ======================================================== -->
+                        <div class="mb-3">
+                            <label class="form-label">Photo Profile</label>
+
+                            @if (!string.IsNullOrEmpty(Model.ImageFilePath))
+                            {
+                                <div id="oldProfileWrapper" class="mb-2">
+                                    <img src="@Model.ImageFilePath" 
+                                         style="width:120px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #666;" />
+                                </div>
+                            }
+
+                            <input class="form-control bg-black text-white"
+                                   id="formFileSm"
+                                   type="file"
+                                   name="file"
+                                   accept=".jpg,.jpeg,.png">
+
+                            <span class="d-block small mt-1 fst-italic">Max @ViewBag.MaxSize Mb</span>
+                            <div id="profilePreview" class="mt-2 d-flex align-items-center gap-2"></div>
+                        </div>
+
+
+                        <!-- ========================================================
+                            BASIC INFO
+                        ======================================================== -->
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control bg-black text-white" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BirthDate" class="form-label"></label>
+                            <input asp-for="BirthDate" type="date" class="form-control bg-secondary text-white" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label asp-for="GenderId" class="form-label"></label>
+                                    <select asp-for="GenderId" asp-items="ViewBag.Gender" class="form-select bg-dark text-white">
+                                        <option value="">Select Gender</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label asp-for="ReligionId" class="form-label"></label>
+                                    <select asp-for="ReligionId" asp-items="ViewBag.Religion" class="form-select bg-dark text-white">
+                                        <option value="">Select Religion</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Desc" class="form-label"></label>
+                            <textarea asp-for="Desc" class="form-control bg-black text-white"></textarea>
+                        </div>
+
+
+                        <!-- ========================================================
+                            BODY SPECS
+                        ======================================================== -->
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label asp-for="Height" class="form-label"></label>
+                                <input asp-for="Height" type="number" class="form-control bg-black text-white" />
+                                <span class="d-block small mt-1 fst-italic">Height (cm)</span>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label asp-for="Weight" class="form-label"></label>
+                                <input asp-for="Weight" type="number" class="form-control bg-black text-white" />
+                                <span class="d-block small mt-1 fst-italic">Weight (kg)</span>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label asp-for="ClothesId" class="form-label"></label>
+                                <select asp-for="ClothesId" asp-items="ViewBag.Clothes" class="form-select bg-dark text-white">
+                                    <option value="">Select Clothes Size</option>
+                                </select>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label asp-for="Pant" class="form-label">Pant Size</label>
+                                <input asp-for="Pant" type="number" class="form-control bg-black text-white" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AgencyId" class="form-label"></label>
+                            <select asp-for="AgencyId" asp-items="ViewBag.Agency" class="form-select bg-dark text-white"></select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ManagerId" class="form-label"></label>
+                            <select asp-for="ManagerId" asp-items="ViewBag.Manager" class="form-select bg-dark text-white"></select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LanguageId" class="form-label"></label>
+                            <select asp-for="LanguageId" asp-items="ViewBag.Language" class="form-select select2 bg-dark text-white" multiple></select>
+                        </div>
+
+
+                        <!-- ========================================================
+                            SOCIAL MEDIA
+                        ======================================================== -->
+                        <div class="row">
+                            <div class="col-lg-4 mb-3">
+                                <label asp-for="FacebookUrl"></label>
+                                <input asp-for="FacebookUrl" class="form-control bg-black text-white" />
+                            </div>
+                            <div class="col-lg-4 mb-3">
+                                <label asp-for="InstagramUrl"></label>
+                                <input asp-for="InstagramUrl" class="form-control bg-black text-white" />
+                            </div>
+                            <div class="col-lg-4 mb-3">
+                                <label asp-for="YoutubeUrl"></label>
+                                <input asp-for="YoutubeUrl" class="form-control bg-black text-white" />
+                            </div>
+                        </div>
+
+
+                        <!-- ========================================================
+                            EXISTING GALLERY
+                        ======================================================== -->
+                        <div class="mb-3">
+                            <label class="form-label">Existing Gallery</label>
+
+                            <div id="existingGalleryContainer" class="d-flex flex-wrap gap-2">
+
+                                @if (Model.ExistingGallery != null)
+                                {
+                                    foreach (var img in Model.ExistingGallery)
+                                    {
+                                        <div class="position-relative" id="g-@img.MediaId">
+                                            <img src="@img.FilePath" 
+                                                 style="width:100px;height:100px;object-fit:cover;border-radius:6px;border:1px solid #333;" />
+
+                                            <button type="button"
+                                                    class="btn btn-danger btn-sm position-absolute"
+                                                    style="top:4px;right:4px;"
+                                                    onclick="removeExistingGallery('@img.MediaId')">
+                                                ×
+                                            </button>
+
+                                            <input type="hidden" name="ExistingGalleryIds" value="@img.MediaId" />
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+
+                        <!-- ========================================================
+                            ADD NEW GALLERY FILES
+                        ======================================================== -->
+                        <div class="mb-3">
+                            <label asp-for="GalleryFiles" class="form-label"></label>
+                            <input asp-for="GalleryFiles"
+                                   type="file"
+                                   multiple
+                                   class="form-control bg-black text-white"
+                                   id="galleryFiles"
+                                   accept=".jpg,.jpeg,.png" />
+                            <span class="d-block small mt-1 fst-italic">Max @ViewBag.MaxSize Mb/File</span>
+                            <div id="galleryPreview" class="d-flex flex-wrap gap-2 mt-2" aria-live="polite"></div>
+                        </div>
+
+
+                        <!-- ========================================================
+                            EXISTING VIDEOS
+                        ======================================================== -->
+                        <div class="mb-3">
+                            <label class="form-label">Existing Videos</label>
+
+                            <div id="existingVideoContainer">
+                                @if (Model.ExistingVideos != null)
+                                {
+                                    int idx = 0;
+                                    foreach (var v in Model.ExistingVideos)
+                                    {
+                                        <div class="input-group mb-2" id="v-@idx">
+                                            <input type="text" name="ExistingVideos" class="form-control bg-black text-white" value="@v" />
+                                            <button type="button" class="btn btn-outline-danger" onclick="removeExistingVideo('@idx')">Remove</button>
+                                        </div>
+                                        idx++;
+                                    }
+                                }
+                            </div>
+                        </div>
+
+
+                        <!-- ========================================================
+                            ADD NEW VIDEO INPUTS
+                        ======================================================== -->
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label">Add New Video</label>
+                                <button type="button" id="btnAddVideo" class="btn btn-sm btn-secondary">+ Add More</button>
+                            </div>
+
+                            <div id="videoContainer">
+                                <div class="video-input-group mb-2">
+                                    <div class="input-group">
+                                        <input type="text" name="VideoLinks" class="form-control bg-black text-white" placeholder="Paste the talent’s YouTube link here">
+                                        <button class="btn btn-outline-danger btn-remove-video" type="button" style="display:none;">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="button" onclick="history.back()" class="btn btn-danger mt-1">Cancel</button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <!-- Select2 & SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        const MAX_VIDEOS_FROM_DB = @((int)(ViewBag.CountVideo ?? 0)) || 6;
+        const MAX_PHOTOS_FROM_DB = @((int)(ViewBag.CountPhoto ?? 0)) || 6;
+        const MAX_SIZE_MB_FROM_DB = @((long)(ViewBag.MaxSize ?? 0)) || 3;
+        const MAX_BYTES_FROM_DB = MAX_SIZE_MB_FROM_DB * 1024 * 1024;
+
+        $(document).ready(function () {
+            $("#AgencyId").change(function () {
+                loadManager();
+            });
+
+            $('.select2').select2({
+                placeholder: "Select Languages",
+                width: "100%",
+                allowClear: true
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = '@TempData["SwalMessage"]';
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "error" ? "Error" : "Warning",
+                    text: swalMessage,
+                    confirmButtonColor: "#dc3545"
+                });
+            }
+        });
+
+        function loadManager() {
+            var agencyId = $("#AgencyId").val();
+
+            if (!agencyId) {
+                $("#ManagerId").empty();
+                $("#ManagerId").append(`<option value="">Select Manager</option>`);
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GetManager", "TrxDataTalent")',
+                type: 'POST',
+                data: { id: agencyId },
+                headers: {
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+                    $("#ManagerId").empty();
+                    $("#ManagerId").append(`<option value="">Select Manager</option>`);
+
+                    if (res.success) {
+                        $.each(res.data, function (i, item) {
+                            $("#ManagerId").append(`<option value="${item.value}">${item.text}</option>`);
+                        });
+                    }
+                },
+                error: function () {
+                    $("#ManagerId").empty();
+                    $("#ManagerId").append(`<option value="">Select Manager</option>`);
+                }
+            });
+        }
+
+        // ============================================================
+        // REMOVE EXISTING GALLERY ITEM (Edit Only)
+        // ============================================================
+        function removeExistingGallery(id) {
+            document.getElementById("g-" + id)?.remove();
+        }
+
+        // ============================================================
+        // REMOVE EXISTING VIDEO (Edit Only)
+        // ============================================================
+        function removeExistingVideo(idx) {
+            document.getElementById("v-" + idx)?.remove();
+        }
+
+        // ============================================================
+        // ADD NEW VIDEO INPUT (Same as Create)
+        // ============================================================
+        (function () {
+            const MAX_VIDEOS = typeof MAX_VIDEOS_FROM_DB !== 'undefined'
+                ? MAX_VIDEOS_FROM_DB
+                : 6;
+            const videoContainer = document.getElementById('videoContainer');
+            const btnAddVideo = document.getElementById('btnAddVideo');
+
+            btnAddVideo.addEventListener('click', function () {
+                const videoGroups = videoContainer.querySelectorAll('.video-input-group');
+
+                if (videoGroups.length >= MAX_VIDEOS) {
+                    alert('Maximum ' + MAX_VIDEOS + ' videos allowed');
+                    return;
+                }
+
+                const newVideoGroup = document.createElement('div');
+                newVideoGroup.className = 'video-input-group mb-2';
+                newVideoGroup.innerHTML = `
+                            <div class="input-group">
+                                <input type="text" name="VideoLinks"
+                                    class="form-control bg-black text-white video-iframe-input"
+                                    placeholder="Paste the talent’s YouTube link here">
+                                <button class="btn btn-outline-danger btn-remove-video" type="button">Remove</button>
+                            </div>`;
+
+                videoContainer.appendChild(newVideoGroup);
+                updateRemoveButtons();
+            });
+
+            videoContainer.addEventListener('click', function (e) {
+                if (e.target.classList.contains('btn-remove-video')) {
+                    e.preventDefault();
+                    e.target.closest('.video-input-group').remove();
+                    updateRemoveButtons();
+                }
+            });
+
+            function updateRemoveButtons() {
+                const videoGroups = videoContainer.querySelectorAll('.video-input-group');
+                videoGroups.forEach((group, idx) => {
+                    const btn = group.querySelector('.btn-remove-video');
+                    btn.style.display = videoGroups.length > 1 ? 'block' : 'none';
+                });
+
+                btnAddVideo.style.display =
+                    videoGroups.length >= MAX_VIDEOS ? 'none' : 'block';
+            }
+
+            updateRemoveButtons();
+        })();
+
+        // ============================================================
+        // PROFILE PHOTO PREVIEW (Same as Create)
+        // ============================================================
+        (function () {
+            const profileInput = document.getElementById('formFileSm');
+            const profilePreview = document.getElementById('profilePreview');
+            const MAX_BYTES = typeof MAX_BYTES_FROM_DB !== 'undefined'
+                ? MAX_BYTES_FROM_DB
+                : 3 * 1024 * 1024;
+
+            if (!profileInput || !profilePreview) return;
+
+            function clearPreview() {
+                profilePreview.innerHTML = '';
+            }
+
+            profileInput.addEventListener('change', function () {
+                clearPreview();
+                const file = this.files?.[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    profilePreview.textContent = "Not an image";
+                    return;
+                }
+
+                if (file.size > MAX_BYTES) {
+                    profilePreview.textContent = "Image exceeds 3MB limit";
+                    return;
+                }
+
+                const url = URL.createObjectURL(file);
+                const wrapper = document.createElement('div');
+                wrapper.style.position = "relative";
+
+                const img = document.createElement('img');
+                img.src = url;
+                img.style.width = "120px";
+                img.style.height = "120px";
+                img.style.objectFit = "cover";
+                img.style.borderRadius = "6px";
+                img.style.border = "1px solid rgba(255,255,255,0.1)";
+
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "btn btn-sm btn-outline-danger";
+                btn.textContent = "Remove";
+                btn.style.marginLeft = "8px";
+                btn.onclick = function () {
+                    profileInput.value = "";
+                    clearPreview();
+                };
+
+                wrapper.appendChild(img);
+                profilePreview.appendChild(wrapper);
+                profilePreview.appendChild(btn);
+
+                img.onload = () => URL.revokeObjectURL(url);
+            });
+        })();
+
+        // ============================================================
+        // GALLERY MULTI PREVIEW & REMOVE (Same as Create)
+        // ============================================================
+        (function () {
+            const MAX_GALLERY = typeof MAX_PHOTOS_FROM_DB !== 'undefined'
+                ? MAX_PHOTOS_FROM_DB
+                : 6;
+
+            const MAX_BYTES = typeof MAX_BYTES_FROM_DB !== 'undefined'
+                ? MAX_BYTES_FROM_DB
+                : 3 * 1024 * 1024;
+            const galleryInput = document.getElementById('galleryFiles');
+            const previewContainer = document.getElementById('galleryPreview');
+
+            if (!galleryInput || !previewContainer) return;
+
+            let selectedFiles = [];
+
+            function syncFiles() {
+                const dt = new DataTransfer();
+                selectedFiles.forEach(f => dt.items.add(f));
+                galleryInput.files = dt.files;
+            }
+
+            function removeFile(idx) {
+                selectedFiles.splice(idx, 1);
+                syncFiles();
+                render();
+            }
+
+            function render() {
+                previewContainer.innerHTML = "";
+                const info = document.createElement('div');
+                info.className = "w-100 mb-1";
+                info.innerHTML = `<small>${selectedFiles.length}/${MAX_GALLERY} selected</small>`;
+                previewContainer.appendChild(info);
+
+                selectedFiles.forEach((file, idx) => {
+                    const url = URL.createObjectURL(file);
+                    const wrap = document.createElement('div');
+                    wrap.className = "position-relative";
+                    wrap.style.width = "100px";
+                    wrap.style.height = "100px";
+
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.style.width = "100%";
+                    img.style.height = "100%";
+                    img.style.objectFit = "cover";
+                    img.style.borderRadius = "6px";
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = "button";
+                    removeBtn.className = "btn btn-danger btn-sm position-absolute";
+                    removeBtn.style.top = "4px";
+                    removeBtn.style.right = "4px";
+                    removeBtn.textContent = "×";
+                    removeBtn.onclick = () => removeFile(idx);
+
+                    wrap.appendChild(img);
+                    wrap.appendChild(removeBtn);
+                    previewContainer.appendChild(wrap);
+
+                    img.onload = () => URL.revokeObjectURL(url);
+                });
+            }
+
+            galleryInput.addEventListener('change', function () {
+                const files = Array.from(this.files || []);
+
+                for (let file of files) {
+                    if (selectedFiles.length >= MAX_GALLERY) {
+                        alert("Max 6 images");
+                        break;
+                    }
+
+                    if (!file.type.startsWith('image/')) continue;
+                    if (file.size > MAX_BYTES) continue;
+
+                    const dup = selectedFiles.some(f => f.name === file.name && f.size === file.size);
+                    if (!dup) selectedFiles.push(file);
+                }
+
+                syncFiles();
+                render();
+            });
+
+            render();
+        })();
+    </script>
+}
+

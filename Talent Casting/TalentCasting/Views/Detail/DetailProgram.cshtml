@@ -1,0 +1,133 @@
+﻿@using TalentCasting.Shared.ViewModels
+@model ProgramDetailViewModels
+
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/home.css" />
+}
+
+
+<!-- Section: Detail Profile Lengkap -->
+<section class="detail-profile py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card bg-dark text-white shadow-lg border-0 rounded-4 p-4">
+                    <div class="row g-4">
+                        <div class="col-md-4 text-center">
+                            <div class="profile">
+                                <h2 class="fw-bold mb-4">@Model.Program?.ProgramName</h2>
+                                <h5>@Model.Program?.ProgramYear</h5>
+                                <img src="@Model.Program?.ImageFilePath" alt="Profile Photo" class="rounded border border-4 border-secondary shadow mb-3 object-fit-cover" width="200" height="300">
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h5 class="fw-bold mb-4">Talent</h5>
+                            <section class="talent">
+                                <div class="row">
+                                    <div class="row">
+                                        @if (Model.TalentList != null && Model.TalentList.Any())
+                                        {
+                                            foreach (var item in Model.TalentList)
+                                            {
+                                                <div class="col-lg-4 col-6 mb-4">
+                                                    <a href="@Url.Action("Detail", "Detail", new { id = item.TalentId })" class="text-decoration-none text-white">
+
+                                                        <div class="card bg-dark zoom text-white">
+                                                            @if (!string.IsNullOrEmpty(item.ImageFilePath))
+                                                            {
+                                                                <img src="@item.ImageFilePath"
+                                                                     onerror="this.src='/images/no-image.png'"
+                                                                     class="img-talent" alt="@item.FullName" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="text-muted">No Image</span>
+                                                            }
+
+                                                            <div class="card-body">
+                                                                <h5 class="card-title">@item.FullName</h5>
+
+                                                                <div>
+                                                                    <span class="badge bg-primary">@item.GenderName</span>
+                                                                    <span class="badge bg-primary">@item.Age yo</span>
+                                                                    <span class="badge bg-primary">@item.Height?.ToString("0.##") cm</span>
+                                                                    <span class="badge bg-primary">@item.Weight?.ToString("0.##") kg</span>
+                                                                    <span class="badge bg-primary">Clothes Size @item.ClothesSize</span>
+                                                                    <span class="badge bg-primary">Pant Size @item.Pant</span>
+                                                                    <span class="badge bg-primary">@item.AgencyName</span>
+                                                                    <span class="badge bg-primary">@item.LanguageName</span>
+                                                                </div>
+
+                                                                <div class="d-flex flex-wrap align-items-center gap-2 my-3">
+
+                                                                    @if (!string.IsNullOrEmpty(item.FacebookUrl))
+                                                                    {
+                                                                        <a href="@item.FacebookUrl" target="_blank">
+                                                                            <div class="bg">
+                                                                                <img loading="lazy" src="~/assets/img/sosmed/fb.svg" class="sosmed" alt="img" width="100" height="35">
+                                                                            </div>
+                                                                        </a>
+                                                                    }
+                                                                    @if (!string.IsNullOrEmpty(item.InstagramUrl))
+                                                                    {
+                                                                        <a href="@item.InstagramUrl" target="_blank">
+                                                                            <div class="bg">
+                                                                                <img loading="lazy" src="~/assets/img/sosmed/ig.svg" class="sosmed" alt="img" width="100" height="35">
+                                                                            </div>
+                                                                        </a>
+                                                                    }
+                                                                    @if (!string.IsNullOrEmpty(item.YoutubeUrl))
+                                                                    {
+                                                                        <a href="@item.YoutubeUrl" target="_blank">
+                                                                            <div class="bg">
+                                                                                <img loading="lazy" src="~/assets/img/sosmed/yt.svg" class="sosmed" alt="img" width="100" height="35">
+                                                                            </div>
+                                                                        </a>
+                                                                    }
+                                                                    @if (!string.IsNullOrEmpty(item.TiktokUrl))
+                                                                    {
+                                                                        <a href="@item.TiktokUrl" target="_blank">
+                                                                            <div class="bg">
+                                                                                <img loading="lazy" src="~/assets/img/sosmed/tiktok.svg" class="sosmed" alt="img" width="100" height="35">
+                                                                            </div>
+                                                                        </a>
+                                                                    }
+                                                                    @if (!string.IsNullOrEmpty(item.TwitterUrl))
+                                                                    {
+                                                                        <a href="@item.TwitterUrl" target="_blank">
+                                                                            <div class="bg">
+                                                                                <img loading="lazy" src="~/assets/img/sosmed/x.svg" class="sosmed" alt="img" width="100" height="35">
+                                                                            </div>
+                                                                        </a>
+                                                                    }
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <div class="col-12 text-center py-5">
+                                                <span class="text-muted">No talent data found</span>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,140 @@
+﻿@using TalentCasting.Shared.ViewModels
+@model CreateUserGroupViewModel
+
+@{
+    ViewData["Title"] = "Create Data Group User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white shadow-lg">
+                <div class="card-header">
+                    <h4 class="mb-0">Add Group User</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+
+                        <!-- Group Name -->
+                        <div class="mb-3">
+                            <label class="form-label">Group User Name</label>
+                            <input type="text" class="form-control bg-black text-white"
+                                   name="GroupName" required />
+                        </div>
+
+                        <!-- Menu Access -->
+                        <div class="mb-3">
+                            <label class="form-label">Menu Access</label>
+
+                            @foreach (var parent in Model.MenuItems
+                            .Where(x => x.ParentId == "NULL" || x.ParentId == null || x.ParentId == ""))
+                            {
+                                <div class="form-check mb-1">
+                                    <input type="checkbox"
+                                           class="form-check-input parent-toggle"
+                                           data-menu="@parent.MenuCode"
+                                           id="parent_@parent.MenuCode"
+                                           value="@parent.MenuCode"
+                                           name="SelectedMenuIds" />
+
+                                    <label class="form-check-label fw-bold" for="parent_@parent.MenuCode">
+                                        @parent.MenuName
+                                    </label>
+                                </div>
+
+                                @* CHILD MENU *@
+                                <div class="child-group ms-4 mb-3"
+                                     data-parent="@parent.MenuCode"
+                                     style="display:none;">
+
+                                    @foreach (var child in Model.MenuItems
+                                   .Where(x => x.ParentId == parent.MenuCode))
+                                    {
+                                        <div class="form-check">
+                                            <input type="checkbox"
+                                                   class="form-check-input child"
+                                                   data-parent="@parent.MenuCode"
+                                                   id="child_@child.MenuCode"
+                                                   value="@child.MenuCode"
+                                                   name="SelectedMenuIds" />
+
+                                            <label class="form-check-label" for="child_@child.MenuCode">
+                                                @child.MenuName
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control bg-black text-white"
+                                      name="GroupDesc"
+                                      rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-2">Submit</button>
+                        <input type="button" value="Cancel"
+                               onClick='window.history.back()'
+                               class="btn btn-danger mt-2">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" ></script>
+
+    <script>
+        $(document).ready(function () {
+
+            $(".child-group").hide();
+
+            $(".parent-toggle").on("change", function () {
+                const menuCode = $(this).data("menu");
+                const $group = $(`.child-group[data-parent='${menuCode}']`);
+
+                if ($(this).is(":checked")) {
+                    $group.slideDown(200);
+                } else {
+                    $group.slideUp(200);
+                    $group.find("input[type='checkbox']").prop("checked", false);
+                }
+            });
+
+            $(".child").on("change", function () {
+                const parentCode = $(this).data("parent");
+
+                const total = $(`.child[data-parent='${parentCode}']`).length;
+                const checked = $(`.child[data-parent='${parentCode}']:checked`).length;
+
+                const $parent = $(`.parent-toggle[data-menu='${parentCode}']`);
+
+                $parent.prop("checked", checked > 0);
+            });
+
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = '@TempData["SwalMessage"]';
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "error" ? "Error" : "Warning",
+                    text: swalMessage,
+                    confirmButtonColor: "#dc3545"
+                });
+            }
+        });
+    </script>
+}
+
+
+

@@ -1,0 +1,192 @@
+﻿@model IEnumerable<TalentCasting.Shared.DTOs.TalentHistoryIndexDTO>
+@using TalentCasting.Extention
+@using System.Security.Claims
+@using TalentCasting.Helpers
+
+@{
+    ViewData["Title"] = "List of Data History  Program Talent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var user = User as ClaimsPrincipal;
+}
+
+<section class="detail-program">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center my-4">
+            <h4 class="text-white">History Program Talent</h4>
+            @if (ActionPermissionHelper.CanAdd(user, MenuCode.HISTORY_PROGRAM_TALENT))
+            {
+                <a href="@Url.Action("Create", "TrxHistoryProgramTalent")" class="btn btn-sm btn-primary">
+                    <img src="~/assets/img/icon/icon-add.svg" alt="img" width="20" height="20"> Add History Program
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="search">
+    <div class="container my-1">
+        <form class="row align-items-center justify-content-end" method="get">
+            <div class="col-lg-3 me-auto">
+                <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+                    <div>
+                        <div class="text-white">Sort By</div>
+                    </div>
+                    <div>
+                        @{
+                            var sort = (ViewBag.Sort as string ?? "latest").ToLower();
+                        }
+
+                        <select name="sort" class="form-select" onchange="this.form.submit()">
+                            @if (sort == "latest")
+                            {
+                                <option value="latest" selected>Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else if (sort == "oldest")
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest" selected>Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else if (sort == "az")
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az" selected>A - Z</option>
+                                <option value="za">Z - A</option>
+                            }
+                            else
+                            {
+                                <option value="latest">Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az">A - Z</option>
+                                <option value="za" selected>Z - A</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-2">
+                @if (ActionPermissionHelper.CanExport(user, MenuCode.HISTORY_PROGRAM_TALENT))
+                {
+                    <a href="@Url.Action("ExportToExcel", "TrxHistoryProgramTalent")" class="btn btn-success btn-sm my-3 my-lg-0">
+                        <img src="~/assets/img/icon/icon-download.svg" alt="img" width="20" height="20"> Export to Excel
+                    </a>
+                }
+                
+            </div>
+
+            <div class="col-lg-4">
+                <div class="d-flex">
+                    <input class="form-control me-2" type="search" name="search" value="@ViewBag.Search" placeholder="Search" />
+                    <input type="hidden" name="sort" value="@ViewBag.Sort" />
+                    <button class="btn btn-sm btn-primary" type="submit">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-dark mx-auto mb-5">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Talent Name</th>
+                    <th>Gender</th>
+                    <th>Talent Category</th>
+                    <th>Detail Program</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var pg = (PaginationModels)ViewBag.Pagination;
+                    int no = (pg.CurrentPage - 1) * pg.PageSize + 1;
+                }
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@no</td>
+                            <td>
+                                <a href="@Url.Action("Detail", "Detail", new { id = item.TalentId })" class="text-white"> 
+                                @item.FullName
+                                </a>
+                            </td>
+                            <td>@item.Gender</td>
+                            <td>@item.DescAge</td>
+                            <td>
+                                @if (item.ProgramCount > 0)
+                                {
+                                    <a href="#" class="text-info ms-2"
+                                       onclick="openProgramsModal('@item.TalentId')">
+                                        <button class="btn btn-sm btn-primary" type="submit">Detail</button>
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                        no++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No data found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content bg-dark text-white">
+                <!-- AJAX will load here -->
+            </div>
+        </div>
+    </div>
+
+   @await Html.PartialAsync("_Pagination", (PaginationModels)ViewBag.Pagination)
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = @Html.Raw(Json.Serialize(TempData["SwalMessage"] ?? ""));
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "success" ? "Success" :
+                        swalType === "error" ? "Error" :
+                            swalType === "warning" ? "Warning" : "Info",
+                    text: swalMessage,
+                    confirmButtonColor: swalType === "success" ? "#198754" :
+                        swalType === "error" ? "#dc3545" :
+                            "#0d6efd"
+                });
+            }
+        });
+
+        function openProgramsModal(talentId, page = 1) {
+            $.ajax({
+                url: '@Url.Action("GetProgramsByTalent", "TrxHistoryProgramTalent")',
+                type: 'GET',
+                data: { talentId: talentId, page: page },
+                success: function (html) {
+                    $("#exampleModal .modal-content").html(html);
+                    $("#exampleModal").modal("show");
+                }
+            });
+        }
+    </script>
+}

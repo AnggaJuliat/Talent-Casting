@@ -1,0 +1,67 @@
+﻿@model TalentCasting.Shared.Models.MasterFileTypeModels
+
+@{
+    ViewData["Title"] = "Create Data File Type";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h4 class="mb-0">Add New File Type</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label asp-for="TypeName" class="form-label"></label>
+                            <input asp-for="TypeName" class="form-control bg-black text-white" />
+                            <span asp-validation-for="TypeName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FileType" class="form-label"></label>
+                            <input asp-for="FileType" class="form-control bg-black text-white" />
+                            <span asp-validation-for="FileType" class="text-danger"></span>
+                            <span class="d-block small mt-1 fst-italic">Please use the semicolon (;) as the separator.</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FileSize" class="form-label"></label>
+                            <input asp-for="FileSize" type="number" class="form-control bg-black text-white" />
+                            <span asp-validation-for="FileSize" class="text-danger"></span>
+                            <span class="d-block small mt-1 fst-italic">Please specify the file size in MB.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <input type="button" value="Cancel" onClick='window.history.back()' class="btn btn-danger mt-1">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const swalType = '@TempData["SwalType"]';
+            const swalMessage = '@TempData["SwalMessage"]';
+
+            if (swalType && swalMessage) {
+                Swal.fire({
+                    icon: swalType,
+                    title: swalType === "error" ? "Error" : "Warning",
+                    text: swalMessage,
+                    confirmButtonColor: "#dc3545"
+                });
+            }
+        });
+    </script>
+}
+

@@ -1,0 +1,421 @@
+@model HomeViewModels
+@using TalentCasting.Shared.DTOs;
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int? genderId = ViewBag.GenderId;
+    int? religionId = ViewBag.ReligionId;
+    int? clothesId = ViewBag.ClothesId;
+    int? languageId = ViewBag.LanguageId;
+    Guid? ageCategoryId = ViewBag.AgeCategoryId;
+    Guid? agencyId = ViewBag.AgencyId;
+    decimal? minHeight = ViewBag.MinHeight;
+    decimal? maxHeight = ViewBag.MaxHeight;
+    decimal? minWeight = ViewBag.MinWeight;
+    decimal? maxWeight = ViewBag.MaxWeight;
+    int? pantSize = ViewBag.PantSize;
+    string search = ViewBag.SearchName ?? "";
+    string sort = (ViewBag.Sort as string ?? "latest").ToLower();
+    int currentPage = ViewBag.Page ?? 1;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/home.css" />
+}
+
+<section class="talent container my-5">
+    <form method="get" action="@Url.Action("Home", "Home")" id="talentFilterForm">
+        <div class="row">
+            <div class="col-lg-3">
+                <details open class="sticky-top" style="top:90px;z-index: 0;">
+                    <summary class="btn btn-outline-light btn-sm dropdown-toggle py-2 mb-4 mb-lg-2 w-100">Filter</summary>
+                    <div>
+                        <div class="mb-2">
+                            <label class="form-label small text-white mb-1">Age</label>
+                            <select id="ddAge" name="AgeCategoryId" class="form-select form-select-sm">
+                                @{
+                                    var ageSelected = !ageCategoryId.HasValue;
+                                }
+
+                                <option value="" selected="@(ageSelected ? "selected" : null)">Any</option>
+
+                                @foreach (var item in ViewBag.AgeCategory as SelectList)
+                                {
+                                    var isSelected = ageCategoryId?.ToString() == item.Value;
+
+                                    <option value="@item.Value" selected="@(isSelected ? "selected" : null)">
+                                        @item.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <div class="mb-2">
+                                <label class="form-label small text-white mb-1">Gender</label>
+                                <select class="form-select form-select-sm" style="width: 128px;" name="GenderId">
+                                    @{
+                                        var genderSelected = !genderId.HasValue;
+                                    }
+
+                                    <option value="" selected="@(genderSelected ? "selected" : null)">Any</option>
+
+                                    @foreach (var item in ViewBag.Gender as SelectList)
+                                    {
+                                        var isSelected = genderId?.ToString() == item.Value;
+
+                                        <option value="@item.Value" selected="@(isSelected ? "selected" : null)">
+                                            @item.Text
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small text-white mb-1">Religion</label>
+                                <select id="ddReligion" name="ReligionId" style="width: 128px;" class="form-select form-select-sm">
+                                    @{
+                                        var religionSelected = !religionId.HasValue;
+                                    }
+
+                                    <option value="" selected="@(religionSelected ? "selected" : null)">Any</option>
+
+                                    @foreach (var item in ViewBag.Religion as SelectList)
+                                    {
+                                        var isSelected = religionId?.ToString() == item.Value;
+
+                                        <option value="@item.Value" selected="@(isSelected ? "selected" : null)">
+                                            @item.Text
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small text-white mb-1">Height (cm)</label>
+                            <div class="d-flex gap-2">
+                                <input id="ddHeightMin" name="MinHeight" value="@minHeight" type="number" class="form-control form-control-sm" placeholder="min">
+                                <input id="ddHeightMax" name="MaxHeight" value="@maxHeight" type="number" class="form-control form-control-sm" placeholder="max">
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small text-white mb-1">Weight (kg)</label>
+                            <div class="d-flex gap-2">
+                                <input id="ddWeightMin" name="MinWeight" value="@minWeight" type="number" class="form-control form-control-sm" placeholder="min">
+                                <input id="ddWeightMax" name="MaxWeight" value="@maxWeight" type="number" class="form-control form-control-sm" placeholder="max">
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <div class="mb-2">
+                                <label class="form-label small text-white mb-1">Clothes Size</label>
+                                <select id="ddClothesSize" name="ClothesId" style="width: 150px;" class="form-select form-select-sm">
+                                    @{
+                                        var clothesSelected = !clothesId.HasValue;
+                                    }
+
+                                    <option value="" selected="@(clothesSelected ? "selected" : null)">Any</option>
+
+                                    @foreach (var item in ViewBag.Clothes as SelectList)
+                                    {
+                                        var isSelected = clothesId?.ToString() == item.Value;
+
+                                        <option value="@item.Value" selected="@(isSelected ? "selected" : null)">
+                                            @item.Text
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small text-white mb-1">Pant Size</label>
+                                <input id="ddPantSize" name="PantSize" value="@pantSize" type="number" class="form-control form-control-sm" placeholder="e.g. 30">
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small text-white mb-1">Agency</label>
+                            <select id="ddAgency" name="AgencyId" class="form-select form-select-sm">
+                                @{
+                                    var agencySelected = !agencyId.HasValue;
+                                }
+
+                                <option value="" selected="@(agencySelected ? "selected" : null)">Any</option>
+
+                                @foreach (var item in ViewBag.Agency as SelectList)
+                                {
+                                    var isSelected = agencyId?.ToString() == item.Value;
+
+                                    <option value="@item.Value" selected="@(isSelected ? "selected" : null)">
+                                        @item.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small text-white mb-1">Proficient Languages</label>
+                            <select id="ddLanguage" name="LanguageId" class="form-select form-select-sm">
+                                @{
+                                    var languageSelected = !languageId.HasValue;
+                                }
+
+                                <option value="" selected="@(languageSelected ? "selected" : null)">Any</option>
+
+                                @foreach (var item in ViewBag.Language as SelectList)
+                                {
+                                    var isSelected = languageId?.ToString() == item.Value;
+
+                                    <option value="@item.Value" selected="@(isSelected ? "selected" : null)">
+                                        @item.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-2">
+                            <button type="submit" id="ddApply" class="btn btn-sm btn-primary">Apply</button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <div class="col-lg-9">
+                <section class="search mb-2">
+                    <div class="row justify-content-between">
+                        <div class="d-flex flex-wrap justify-content-between">
+
+                            <!-- SORT -->
+                            <div class="col-lg-3">
+                                <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+                                    <div>
+                                        <div class="text-white">Sort By</div>
+                                    </div>
+                                    <div>
+                                        <select name="SortBy" class="form-select" onchange="this.form.submit()">
+                                            <option value="latest" selected="@(sort == "latest" ? "selected" : null)">Latest</option>
+                                            <option value="oldest" selected="@(sort == "oldest" ? "selected" : null)">Oldest</option>
+                                            <option value="az" selected="@(sort == "az" ? "selected" : null)">A - Z</option>
+                                            <option value="za" selected="@(sort == "za" ? "selected" : null)">Z - A</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SEARCH -->
+                            <div class="col-lg-4">
+                                <div class="d-flex mb-3 mb-lg-0" role="search">
+                                    <input class="form-control me-2" type="search" name="SearchName" value="@search" placeholder="Search by Name">
+                                    <button class="btn btn-sm btn-primary" type="submit">Search</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+            <div class="row">
+                <div class="row">
+                    @if (Model.TalentList != null && Model.TalentList.Any())
+                    {
+                        foreach (var item in Model.TalentList)
+                        {
+                            <div class="col-lg-4 col-6 mb-4">
+                                <a href="@Url.Action("Detail", "Detail", new { id = item.TalentId })" class="text-decoration-none text-white">
+
+                                    <div class="card bg-dark zoom text-white">
+                                        @if (!string.IsNullOrEmpty(item.ImageFilePath))
+                                        {
+                                            <img src="@item.ImageFilePath"
+                                                 onerror="this.onerror=null; this.src='@Url.Content("~/assets/images/no-image.png")';"
+                                                 class="img-talent" alt="@item.FullName" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No Image</span>
+                                        }
+
+                                        <div class="card-body">
+                                            <h5 class="card-title">@item.FullName</h5>
+
+                                            <div>
+                                                <span class="badge bg-primary">@item.GenderName</span>
+                                                <span class="badge bg-primary">@item.Age yo</span>
+                                                <span class="badge bg-primary">@item.Height?.ToString("0.##") cm</span>
+                                                <span class="badge bg-primary">@item.Weight?.ToString("0.##") kg</span>
+                                                <span class="badge bg-primary">Clothes Size @item.ClothesSize</span>
+                                                <span class="badge bg-primary">Pant Size @item.Pant</span>
+                                                <span class="badge bg-primary">@item.AgencyName</span>
+                                                <span class="badge bg-primary">@item.LanguageName</span>
+                                            </div>
+
+                                            <div class="d-flex flex-wrap align-items-center gap-2 my-3">
+
+                                                @if (!string.IsNullOrEmpty(item.FacebookUrl))
+                                                {
+                                                    <a href="@item.FacebookUrl" target="_blank">
+                                                        <div class="bg">
+                                                            <img loading="lazy" src="~/assets/img/sosmed/fb.svg" class="sosmed" alt="img" width="100" height="35">
+                                                        </div>
+                                                    </a>
+                                                }
+                                                @if (!string.IsNullOrEmpty(item.InstagramUrl))
+                                                {
+                                                    <a href="@item.InstagramUrl" target="_blank">
+                                                        <div class="bg">
+                                                            <img loading="lazy" src="~/assets/img/sosmed/ig.svg" class="sosmed" alt="img" width="100" height="35">
+                                                        </div>
+                                                    </a>
+                                                }
+                                                @if (!string.IsNullOrEmpty(item.YoutubeUrl))
+                                                {
+                                                    <a href="@item.YoutubeUrl" target="_blank">
+                                                        <div class="bg">
+                                                            <img loading="lazy" src="~/assets/img/sosmed/yt.svg" class="sosmed" alt="img" width="100" height="35">
+                                                        </div>
+                                                    </a>
+                                                }
+                                                @if (!string.IsNullOrEmpty(item.TiktokUrl))
+                                                {
+                                                    <a href="@item.TiktokUrl" target="_blank">
+                                                        <div class="bg">
+                                                            <img loading="lazy" src="~/assets/img/sosmed/tiktok.svg" class="sosmed" alt="img" width="100" height="35">
+                                                        </div>
+                                                    </a>
+                                                }
+                                                @if (!string.IsNullOrEmpty(item.TwitterUrl))
+                                                {
+                                                    <a href="@item.TwitterUrl" target="_blank">
+                                                        <div class="bg">
+                                                            <img loading="lazy" src="~/assets/img/sosmed/x.svg" class="sosmed" alt="img" width="100" height="35">
+                                                        </div>
+                                                    </a>
+                                                }
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center py-5">
+                            <span class="text-muted">No talent data found</span>
+                        </div>
+                    }
+                </div>
+
+
+            </div>
+            <div class="mt-3">
+                @{
+                    int total = ViewBag.TotalItems ?? 0;
+                    int from = ViewBag.From ?? 0;
+                    int to = ViewBag.To ?? 0;
+
+                    // prevent misnumbering
+                    if (to > total) { to = total; }
+                    if (from > to) { from = to; }
+                }
+
+                <p class="text-white small">
+                    @if (total == 0)
+                    {
+                        <text>No data available</text>
+                    }
+                    else
+                    {
+                        <text>Showing @from to @to of @total data</text>
+                    }
+                </p>
+            </div>
+
+            @await Html.PartialAsync("_PaginationHome", (PaginationModels)ViewBag.Pagination)
+
+        </div>
+    </div>
+    </form>
+</section>
+
+<section class="section-1 mt-5">
+    <div class="container-fluid">
+        <h5 class="text-white my-3">Programs</h5>
+    </div>
+
+    <div class="splide sec-1">
+        <div class="splide__track">
+            <ul class="splide__list">
+
+                @foreach (var program in Model.ProgramList ?? new List<MasterEventProgramModels>())
+                {
+                    <li class="splide__slide">
+                        <div class="position-relative">
+                            <a href="@Url.Action("DetailProgram", "Detail", new { id = program.ProgramId })">
+                                <img src="@program.ImageFilePath"
+                                     alt="@program.ProgramName"
+                                     width="283" height="450">
+
+                                <div class="p-2 text-center bg-dark">
+                                    <div>@program.ProgramName</div>
+                                    <span>@program.ProgramYear</span>
+                                </div>
+                            </a>
+                        </div>
+                    </li>
+                }
+
+            </ul>
+        </div>
+    </div>
+</section>
+
+@section scripts{
+    <script src="~/assets/js/splide.js"></script>
+
+    <Script>
+        var splide = new Splide('.splide.sec-1', {
+            perPage: 4,
+            gap: "0.5rem",
+            pagination: false,
+            autoplay: true,
+            rewind: "true",
+            pauseOnHover: "true",
+            arrows: true,
+            breakpoints: {
+
+                1024: {
+                    perPage: 2,
+                },
+                768: {
+                    perPage: 1,
+                },
+                430: {
+                    perPage: 1,
+                    arrows: false,
+
+                },
+            },
+        });
+
+        splide.mount();
+    </Script>
+
+    <script>
+        function toggleDetailsOpen() {
+            const detailsElement = document.querySelector('details');
+            // Tentukan lebar layar mobile, misalnya 768px
+            const isMobile = window.innerWidth <= 1024;
+
+            if (isMobile) {
+                // Jika mobile, pastikan atribut 'open' dihapus (tertutup)
+                detailsElement.removeAttribute('open');
+            } else {
+                // Jika desktop, pastikan atribut 'open' ada (terbuka)
+                detailsElement.setAttribute('open', '');
+            }
+        }
+
+        // Panggil fungsi saat halaman dimuat
+        toggleDetailsOpen();
+
+        // Panggil fungsi saat ukuran jendela diubah (misalnya, saat orientasi mobile berubah)
+        window.addEventListener('resize', toggleDetailsOpen);
+    </script>
+}
+

@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Uploads\EventProgram\20251114142957_2.png" />
+    <Content Include="Assets\Uploads\EventProgram\20251114152309725_25601-2.PNG" />
+    <Content Include="Assets\Uploads\EventProgram\20251117184328549_screencapture-localhost-5163-LogActivityUser-Index-2025-11-17-16_46_14.png" />
+    <Content Include="Assets\Uploads\EventProgram\20251125112835689_CHSI.jpg" />
+    <Content Include="Assets\Uploads\EventProgram\20251125113118237_zanna.jpg" />
+    <Content Include="Assets\Uploads\EventProgram\20251125113203581_srimulat.jpg" />
+    <Content Include="Assets\Uploads\EventProgram\20251125113237265_temen kondangan.jpg" />
+    <Content Include="Assets\Uploads\EventProgram\20260304110133095_rename.png" />
+    <Content Include="Assets\Uploads\Gallery\321a805d-fc93-4725-8f77-32a3765fe6c4\20251126160212644_audi.png" />
+    <Content Include="Assets\Uploads\Gallery\321a805d-fc93-4725-8f77-32a3765fe6c4\20251126160212677_images sda.jpg" />
+    <Content Include="Assets\Uploads\Gallery\339bdc77-a79f-4dbd-9333-8561882a6901\20251121144852542_images.jpg" />
+    <Content Include="Assets\Uploads\Gallery\339bdc77-a79f-4dbd-9333-8561882a6901\20251121144859977_273366791.jpg" />
+    <Content Include="Assets\Uploads\Gallery\841bf37f-5251-4ac2-8bb3-6c8cff160d9a\20251124155438470_download %283%29.jpg" />
+    <Content Include="Assets\Uploads\Gallery\841bf37f-5251-4ac2-8bb3-6c8cff160d9a\20251124155438481_download %282%29.jpg" />
+    <Content Include="Assets\Uploads\Gallery\e3c30e39-ae01-48c1-8d00-4e4f4c32f64d\20251124133305328_download %281%29.jpg" />
+    <Content Include="Assets\Uploads\Gallery\e3c30e39-ae01-48c1-8d00-4e4f4c32f64d\20251124133305341_download.jpg" />
+    <Content Include="Assets\Uploads\PhotoProfile\20251121144824328_images.jpg" />
+    <Content Include="Assets\Uploads\PhotoProfile\20251124132556525_angga yunanda.jpg" />
+    <Content Include="Assets\Uploads\PhotoProfile\20251124133305065_angga yunanda.jpg" />
+    <Content Include="Assets\Uploads\PhotoProfile\20251124155438338_clara.jpg" />
+    <Content Include="Assets\Uploads\PhotoProfile\20251126153154751_images sda.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+    <PackageReference Include="EPPlus" Version="8.2.1" />
+    <PackageReference Include="EPPlus.System.Drawing" Version="8.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.jQuery.Unobtrusive.Validation" Version="4.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+    <PackageReference Include="System.DirectoryServices.Protocols" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TalentCasting.Core\TalentCasting.Core.csproj" />
+    <ProjectReference Include="..\TalentCasting.Shared\TalentCasting.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="DepedencyInjection\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\assets\css\bootstrap.css" />
+    <None Include="wwwroot\assets\css\home.css" />
+    <None Include="wwwroot\assets\css\main-v1.css" />
+    <None Include="wwwroot\assets\css\main.css" />
+    <None Include="wwwroot\assets\css\site.css" />
+    <None Include="wwwroot\assets\css\splide.css" />
+    <None Include="wwwroot\assets\images\favicon.png" />
+    <None Include="wwwroot\assets\images\navbar\logo.png" />
+    <None Include="wwwroot\assets\images\no-image.png" />
+    <None Include="wwwroot\assets\img\icon\eye-fill.svg" />
+    <None Include="wwwroot\assets\img\icon\eye-splash.svg" />
+    <None Include="wwwroot\assets\img\icon\icon-add.svg" />
+    <None Include="wwwroot\assets\img\icon\icon-download.svg" />
+    <None Include="wwwroot\assets\img\icon\icon-logout.svg" />
+    <None Include="wwwroot\assets\img\icon\icon-user.svg" />
+    <None Include="wwwroot\assets\img\logo.png" />
+    <None Include="wwwroot\assets\img\slider\1.png" />
+    <None Include="wwwroot\assets\img\slider\2.png" />
+    <None Include="wwwroot\assets\img\slider\3.png" />
+    <None Include="wwwroot\assets\img\sosmed\fb.svg" />
+    <None Include="wwwroot\assets\img\sosmed\ig.svg" />
+    <None Include="wwwroot\assets\img\sosmed\tiktok.svg" />
+    <None Include="wwwroot\assets\img\sosmed\x.svg" />
+    <None Include="wwwroot\assets\img\sosmed\yt.svg" />
+    <None Include="wwwroot\assets\js\bootstrap.js" />
+    <None Include="wwwroot\assets\js\datetime.js" />
+    <None Include="wwwroot\assets\js\jquery-3.7.1.min.js" />
+    <None Include="wwwroot\assets\js\splide.js" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,93 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>403 - Akses Ditolak</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background-color: #0A192F; /* Putih bersih */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .content-wrapper {
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .icon-unauth {
+            font-size: 6rem;
+            color: #dc3545;
+            line-height: 1;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .error-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .error-subtitle {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 50px;
+            height: 4px;
+            background-color: #dc3545;
+            margin: 0 auto 30px;
+            border-radius: 2px;
+        }
+
+        .btn-action {
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+        <i class="bi bi-shield-lock-fill icon-unauth"></i>
+
+        <h1 class="error-title">Akses Ditolak</h1>
+
+        <div class="divider"></div>
+
+        <p class="error-subtitle">
+            @(TempData["WarningMessage"] ?? "Maaf, akun Anda tidak memiliki izin untuk mengakses halaman atau fitur ini.")
+        </p>
+
+        <div class="d-flex flex-column gap-2 align-items-center">
+            <button onclick="window.history.back()" class="btn btn-link text-decoration-none text-secondary mt-2">
+                <i class="bi bi-arrow-left me-1"></i>Halaman Sebelumnya
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

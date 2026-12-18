@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Twinscorp Talent Casting Application</title>
+
+    <meta name="description" content="Twinscorp Talent Casting holds the largest private library in Southeast Asia...">
+    <meta name="keywords" content="Twinscorp Talent Casting Application">
+
+    <meta property="og:title" content="Twinscorp Talent Casting Application" />
+    <meta property="og:description" content="Twinscorp Talent Casting holds the largest private library in Southeast Asia..." />
+    <meta property="og:url" content="https://talentcasting.twinscorp.com/" />
+    <meta property="og:image" content="/assets/img/twinscorp-logo.svg" />
+
+    <link rel="Shortcut icon" href="~/assets/images/twinscorp-favicon.svg">
+    <link rel="stylesheet" href="~/assets/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/assets/css/main.css" />
+    <link rel="stylesheet" href="~/assets/css/splide.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    @await Html.PartialAsync("_Header")
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    @await Html.PartialAsync("_Footer")
+
+    <script src="~/assets/js/bootstrap.js"></script>
+    <script src="~/assets/js/datetime.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    @RenderSection("Scripts", required: false)
+
+    <script>
+        $(document).ready(function () {
+            // Auto submit / refresh form when search input keyword is cleared/deleted
+            $(document).on('input search', 'input[type="search"]', function (e) {
+                var input = this;
+                var form = input.form;
+                if (!form) return;
+
+                var val = input.value.trim();
+
+                // Record if user has entered text in search input
+                if (val !== '') {
+                    input.dataset.hasTyped = 'true';
+                }
+
+                if (val === '') {
+                    var initialValue = (input.defaultValue || '').trim();
+                    var urlParams = new URLSearchParams(window.location.search);
+                    var hasSearchParam = urlParams.has('search') || urlParams.has('SearchName') || urlParams.has('searchName');
+                    var wasTyped = input.dataset.hasTyped === 'true';
+
+                    if (initialValue !== '' || hasSearchParam || e.type === 'search' || wasTyped) {
+                        if (!form.dataset.submitting) {
+                            form.dataset.submitting = 'true';
+                            form.submit();
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
